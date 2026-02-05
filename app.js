@@ -1,41 +1,33 @@
-// ------------------ RecipeJS App (IIFE) ------------------
-const RecipeApp = (() => {
-    console.log("RecipeApp initializing...");
+// ---------- Recipe Data ----------
+const recipes = [
+    { name: "Veg Biryani", type: "veg", time: 30 },
+    { name: "Chicken Curry", type: "nonveg", time: 40 },
+    { name: "Gulab Jamun", type: "dessert", time: 20 },
+    { name: "Paneer Butter Masala", type: "veg", time: 35 },
+    { name: "Fish Fry", type: "nonveg", time: 25 },
+    { name: "Chocolate Cake", type: "dessert", time: 45 }
+];
 
-    // ------------------ Recipe Data ------------------
-    const recipes = [
-        {
-            id: 1,
-            title: "Classic Spaghetti Carbonara",
-            time: 25,
-            difficulty: "easy",
-            description: "A creamy Italian pasta dish.",
-            category: "pasta",
-            ingredients: ["Spaghetti", "Eggs", "Parmesan", "Pancetta", "Black pepper"],
-            steps: [
-                "Boil pasta",
-                "Cook pancetta",
-                {
-                    text: "Prepare sauce",
-                    substeps: ["Beat eggs with parmesan", "Mix with pancetta"]
-                },
-                "Combine pasta with sauce",
-                "Serve hot"
-            ]
-        },
-        {
-            id: 2,
-            title: "Chicken Tikka Masala",
-            time: 45,
-            difficulty: "medium",
-            description: "Tender chicken in spiced sauce.",
-            category: "curry",
-            ingredients: ["Chicken", "Yogurt", "Garam masala", "Tomato puree", "Cream"],
-            steps: [
-                "Marinate chicken",
-                "Cook chicken in oven",
-                {
-                    text: "Prepare sauce",
-                    substeps: ["Sauté onions and garlic", "Add tomato puree", "Add cream and spices"]
-                },
+// ---------- Select Elements ----------
+const container = document.getElementById("recipe-container");
+const searchInput = document.getElementById("search-input");
 
+// ---------- Display Recipes ----------
+function displayRecipes(recipeList) {
+
+    container.innerHTML = "";
+
+    if (recipeList.length === 0) {
+        container.innerHTML = "<p>No recipes found</p>";
+        return;
+    }
+
+    recipeList.forEach(recipe => {
+
+        const card = document.createElement("div");
+        card.classList.add("recipe-card");
+
+        card.innerHTML = `
+            <h3>${recipe.name}</h3>
+            <p><strong>Type:</strong> ${recipe.type}</p>
+            <p><strong>Cooking Time:</strong> ${recipe.time} mi
