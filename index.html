@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeJS - Your Functional Cooking Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>RecipeJS</h1>
+    <p>Your Functional Cooking Companion</p>
+
+    <div class="search-container">
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Search recipes or ingredients..."
+            autocomplete="off"
+        />
+    </div>
+</header>
+
+<section class="controls">
+    <div class="filters">
+        <button id="all-btn">All</button>
+        <button id="veg-btn">Veg</button>
+        <button id="nonveg-btn">Non-Veg</button>
+        <button id="dessert-btn">Desserts</button>
+    </div>
+
+    <div class="sorts">
+        <button id="sort-name">Sort by Name</button>
+        <button id="sort-time">Sort by Time</button>
+    </div>
+</section>
+
+<main>
+    <div id="recipe-container" class="recipe-container"></div>
+</main>
+
+<footer>
+    <p>© 2026 RecipeJS | Made with ❤️</p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
